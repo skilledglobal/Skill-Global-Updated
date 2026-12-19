@@ -1,0 +1,959 @@
+{
+  "info": {
+    "name": "Skilled Global API",
+    "description": "Run in order: 0 Health -> 1 Forms -> 2 Auth -> 3 Admin. Cookies (login) are handled by Postman automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "userEmail",
+      "value": "testuser@example.com"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@skilledglobalusa.com"
+    },
+    {
+      "key": "adminPassword",
+      "value": "ChangeThisPassword123"
+    },
+    {
+      "key": "contactId",
+      "value": ""
+    },
+    {
+      "key": "talentId",
+      "value": ""
+    },
+    {
+      "key": "partnersId",
+      "value": ""
+    },
+    {
+      "key": "venturesId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Run this first. database must say \"connected\"."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"API is up\", () => pm.response.to.have.status(200));",
+              "pm.test(\"MongoDB is connected\", () => pm.expect(pm.response.json().database).to.eql(\"connected\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Public forms",
+      "item": [
+        {
+          "name": "Contact form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "contact"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ali Khan\",\n  \"email\": \"ali@example.com\",\n  \"phone\": \"+92 300 1234567\",\n  \"company\": \"Test Co\",\n  \"country\": \"Pakistan\",\n  \"helpOption\": \"service\",\n  \"message\": \"Hello, I need help with AI services.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Contact: status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partners form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/partners",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partners"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Acme Corp\",\n  \"companyWebsite\": \"https://acme.example.com\",\n  \"companyCountry\": \"United States\",\n  \"contactName\": \"Jane Doe\",\n  \"roleTitle\": \"CEO\",\n  \"email\": \"jane@acme.example.com\",\n  \"phone\": \"+1 555 123 4567\",\n  \"partnershipType\": \"Referral partnership\",\n  \"industryServices\": \"Tax consultancy, IT services\",\n  \"partnershipGoals\": \"We want to refer clients to each other.\",\n  \"contactConsent\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Partners: status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ventures form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ventures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ventures"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Sara Ahmed\",\n  \"email\": \"sara@example.com\",\n  \"phone\": \"+92 301 7654321\",\n  \"country\": \"Pakistan\",\n  \"ideaName\": \"FreshCart\",\n  \"ideaStage\": \"Plan or prototype\",\n  \"ideaDescription\": \"Online grocery delivery for small towns.\",\n  \"targetCustomers\": \"Families in small cities\",\n  \"helpNeeded\": [\n    \"Website or platform\",\n    \"AI solution\"\n  ],\n  \"budgetRange\": \"5,000 to 25,000 USD\",\n  \"startTime\": \"Within a month\",\n  \"howHeard\": \"LinkedIn\",\n  \"contactConsent\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ventures: status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Skilled Talent form (CV upload)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/talent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "talent"
+              ]
+            },
+            "description": "Body type is form-data. Click 'Select files' on the 'resume' row and pick a PDF/DOCX. Do NOT set a Content-Type header yourself; Postman adds it. A successful response saves the application reference as talentId for the admin detail and CV download requests.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "fullName",
+                  "value": "Ali Khan",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "ali.talent@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+92 300 1234567",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Pakistan",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Karachi",
+                  "type": "text"
+                },
+                {
+                  "key": "timeZone",
+                  "value": "UTC+5",
+                  "type": "text"
+                },
+                {
+                  "key": "linkedin",
+                  "value": "https://www.linkedin.com/in/ali-khan",
+                  "type": "text"
+                },
+                {
+                  "key": "primaryField",
+                  "value": "Data and Analytics",
+                  "type": "text"
+                },
+                {
+                  "key": "professionalTitle",
+                  "value": "Senior Data Analyst",
+                  "type": "text"
+                },
+                {
+                  "key": "experience",
+                  "value": "3 to 5 years",
+                  "type": "text"
+                },
+                {
+                  "key": "skills",
+                  "value": "SQL, Python, Power BI",
+                  "type": "text"
+                },
+                {
+                  "key": "tools",
+                  "value": "Excel, Tableau",
+                  "type": "text"
+                },
+                {
+                  "key": "certifications",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "education",
+                  "value": "BS Computer Science",
+                  "type": "text"
+                },
+                {
+                  "key": "languages",
+                  "value": "English (fluent), Urdu (native)",
+                  "type": "text"
+                },
+                {
+                  "key": "workInterests",
+                  "value": "Freelance projects",
+                  "type": "text"
+                },
+                {
+                  "key": "workInterests",
+                  "value": "Part-time contracts",
+                  "type": "text"
+                },
+                {
+                  "key": "hoursAvailable",
+                  "value": "10 to 20",
+                  "type": "text"
+                },
+                {
+                  "key": "startDate",
+                  "value": "Immediately",
+                  "type": "text"
+                },
+                {
+                  "key": "preferredHours",
+                  "value": "9am-5pm UTC+5",
+                  "type": "text"
+                },
+                {
+                  "key": "ratePreference",
+                  "value": "Hourly",
+                  "type": "text"
+                },
+                {
+                  "key": "expectedRate",
+                  "value": "25 USD/hour",
+                  "type": "text"
+                },
+                {
+                  "key": "internationalClients",
+                  "value": "Yes",
+                  "type": "text"
+                },
+                {
+                  "key": "summary",
+                  "value": "Data analyst with 4 years of experience in reporting and dashboards.",
+                  "type": "text"
+                },
+                {
+                  "key": "projects",
+                  "value": "Built a sales dashboard that cut reporting time by 60%.",
+                  "type": "text"
+                },
+                {
+                  "key": "portfolio",
+                  "value": "https://portfolio.example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "whyJoin",
+                  "value": "I want to work with international clients.",
+                  "type": "text"
+                },
+                {
+                  "key": "projectTypes",
+                  "value": "BI and analytics",
+                  "type": "text"
+                },
+                {
+                  "key": "howHeard",
+                  "value": "LinkedIn",
+                  "type": "text"
+                },
+                {
+                  "key": "referredBy",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "heardOther",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "description": "Click 'Select files' and choose a PDF, DOC or DOCX (max 5 MB)"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Talent: status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));",
+                  "if (j.reference) pm.collectionVariables.set(\"talentId\", j.reference);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"{{userEmail}}\",\n  \"phone\": \"+92 300 0000000\",\n  \"password\": \"Test12345\",\n  \"confirmPassword\": \"Test12345\",\n  \"acceptedTerms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// a fresh email on every run, so Register never says 'already exists'",
+                  "pm.collectionVariables.set('userEmail', 'user' + Date.now() + '@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Register: status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"password hash is never returned\", () => pm.expect(pm.response.json().user.passwordHash).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (normal user)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Postman stores the sg_token cookie automatically. Run Register first.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"Test12345\",\n  \"rememberMe\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login: status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me (who am I)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Me: status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Logout: status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); pm.test(\"success flag is correct\", () => pm.expect(j.success).to.eql(pm.response.code < 400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Needs the admin account from 'npm run create-admin'. Change adminEmail/adminPassword in the collection Variables tab if you changed them in .env.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\",\n  \"rememberMe\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Admin login: status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"role is admin\", () => pm.expect(pm.response.json().user.role).to.eql(\"admin\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Admin (login as admin first)",
+      "item": [
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "stats"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Stats: 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Contact inquiries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contact?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "contact"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Optional filters: status=new|reviewed|contacted|closed and q=search text"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"List contact: 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); if (j.data && j.data.length) pm.collectionVariables.set(\"contactId\", j.data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Partner requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/partners?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "partners"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Optional filters: status=new|reviewed|contacted|closed and q=search text"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"List partners: 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); if (j.data && j.data.length) pm.collectionVariables.set(\"partnersId\", j.data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Talent applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/talent?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "talent"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Optional filters: status=new|reviewed|contacted|closed and q=search text"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"List talent: 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); if (j.data && j.data.length) pm.collectionVariables.set(\"talentId\", j.data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Venture ideas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/ventures?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "ventures"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Optional filters: status=new|reviewed|contacted|closed and q=search text"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"List ventures: 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json(); if (j.data && j.data.length) pm.collectionVariables.set(\"venturesId\", j.data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get one contact inquiry",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contact/{{contactId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "contact",
+                "{{contactId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Get one: 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get one Talent application",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/talent/{{talentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "talent",
+                "{{talentId}}"
+              ]
+            },
+            "description": "After uploading a talent application and logging in as admin, this response shows the submitted text fields and resume metadata. The resume bytes are downloaded by the separate Download CV request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Get talent application: 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update status (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contact/{{contactId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "contact",
+                "{{contactId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"reviewed\",\n  \"adminNotes\": \"Called the client.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Update: 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status changed\", () => pm.expect(pm.response.json().data.status).to.eql(\"reviewed\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download CV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/talent/{{talentId}}/resume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "talent",
+                "{{talentId}}",
+                "resume"
+              ]
+            },
+            "description": "Use 'Send and Download' (arrow next to Send) to save the file."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"CV download: 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"it is a file\", () => pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"attachment\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete a contact inquiry",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contact/{{contactId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "contact",
+                "{{contactId}}"
+              ]
+            },
+            "description": "Permanent. Only run it on test data."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Delete: 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* ===== BUSINESS CONSULTING — ULTRA CONTRAST PALETTE =====
+     slate  = ink/navy neutrals (text, dark sections, ivory page backgrounds)
+     indigo = royal navy (brand surfaces, dark gradients)
+     blue   = brass gold (accent: buttons, links, highlights)
+     green  = emerald (success / growth)                                    */
+  --color-slate-50:  #faf8f3;
+  --color-slate-100: #f1eee6;
+  --color-slate-200: #e4e0d3;
+  --color-slate-300: #b8c1d3;
+  --color-slate-400: #8794ad;
+  --color-slate-500: #526079;
+  --color-slate-600: #38455e;
+  --color-slate-700: #2a4272;
+  --color-slate-800: #1b3363;
+  --color-slate-900: #12264a;
+  --color-slate-950: #0c1a33;
+
+  --color-indigo-50:  #fbf7ea;
+  --color-indigo-100: #f5eed9;
+  --color-indigo-200: #e9dfc0;
+  --color-indigo-300: #93abd6;
+  --color-indigo-400: #5d7fbd;
+  --color-indigo-500: #3a5fa3;
+  --color-indigo-600: #3563c0;
+  --color-indigo-700: #2750a6;
+  --color-indigo-800: #1e408a;
+  --color-indigo-900: #163270;
+  --color-indigo-950: #0f2250;
+
+  --color-blue-50:  #fffbeb;
+  --color-blue-100: #fff3c4;
+  --color-blue-200: #fbe39a;
+  --color-blue-300: #f5cd5c;
+  --color-blue-400: #e8b52e;
+  --color-blue-500: #c99512;
+  --color-blue-600: #a67700;
+  --color-blue-700: #805b00;
+  --color-blue-800: #5f4300;
+  --color-blue-900: #3f2d00;
+  --color-blue-950: #241a00;
+
+  --color-green-50:  #ecfdf3;
+  --color-green-100: #d1fae5;
+  --color-green-200: #a7f3d0;
+  --color-green-300: #6ee7b7;
+  --color-green-400: #34d399;
+  --color-green-500: #10b981;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-green-800: #065f46;
+  --color-green-900: #064e3b;
+  --color-green-950: #022c22;
+  --color-red-600:   #d0112b;
+  --color-red-700:   #a80d22;
+
+  --color-accent-gold:  #f5cd5c;
+  --color-accent-navy:  #1e408a;
+
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Jost", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Semantic colors used by Navbar/Footer (previously undefined => no color on mobile/tablet) */
+  --color-heading: #0c1a33;
+  --color-body: #2a4272;
+  --color-default: #cbd5e1;
+  --color-fg-brand: #e8b52e;
+  --color-neutral-secondary-soft: #f5f5f5;
+  --color-neutral-tertiary: #e5e5e5;
+  --radius-base: 0.5rem;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #12264a;
+  background: #faf8f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+#root { width: 100%; min-height: 100vh; margin: 0; }
+.site-page {
+  min-height: calc(100vh - 5rem);
+  color: var(--color-slate-900);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201, 149, 18, 0.07), transparent 34rem),
+    var(--color-slate-50);
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.home-blue-background {
+  background-size: 200% 200%;
+  animation: home-blue-gradient 14s ease-in-out infinite;
+}
+
+@keyframes home-blue-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-blue-background {
+    animation: none;
+  }
+}
+
+/* ===== Hero background animations (Tailwind v4: utilities animate-*) ===== */
+@theme {
+  --animate-orbit-cw: orbit-cw 60s linear infinite;
+  --animate-orbit-ccw: orbit-ccw 90s linear infinite;
+  --animate-float-y: float-y 7s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 3.6s ease-in-out infinite;
+  --animate-breathe: breathe 9s ease-in-out infinite;
+  --animate-packet: packet 5s linear infinite;
+  --animate-rise: rise 12s linear infinite;
+  --animate-hero-word-fade: hero-word-fade 3.8s ease-in-out infinite;
+
+  @keyframes orbit-cw  { to { transform: rotate(360deg); } }
+  @keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  @keyframes drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(50px, -30px, 0) scale(1.18); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .25; }
+    50%      { opacity: 1; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: .8; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+  @keyframes hero-word-fade {
+    0%   { opacity: 0; }
+    15%, 82% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes packet {
+    from { stroke-dashoffset: 120; }
+    to   { stroke-dashoffset: 0; }
+  }
+}

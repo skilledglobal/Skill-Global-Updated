@@ -1,0 +1,28 @@
+SKILL GLOBAL - INSTALLATION GUIDE (Windows)
+
+1. Extract this ZIP completely.
+2. Open the extracted folder named "Skilled Global" in VS Code.
+3. In VS Code, select Terminal > New Terminal.
+4. Make sure the terminal is inside the folder that contains package.json.
+   You can confirm by running:
+       dir package.json
+5. Install the project dependencies (including Tailwind CSS v4):
+       npm install
+6. Start the development server:
+       npm run dev
+7. Open the Local URL shown by Vite (normally http://localhost:5173/).
+
+IMPORTANT:
+- Do not run npm run dev from the ZIP's outer folder or the Server folder.
+- Do not copy node_modules from another computer. It must be installed on your own PC.
+- If dependencies were previously installed incorrectly, close the server and run:
+       rmdir /s /q node_modules
+       npm install
+  Then run npm run dev again.
+- Use Node.js 20.19+ or 22.12+ for this Vite version. Check with: node -v
+
+TAILWIND STATUS:
+- Tailwind CSS v4 is listed in package.json and package-lock.json.
+- @tailwindcss/vite is configured in vite.config.js.
+- src/index.css imports Tailwind using @import "tailwindcss".
+- No separate tailwind.config.js or postcss.config.js is required for this v4 setup.
