@@ -10,7 +10,7 @@ import {
   ShoppingBag,
   Factory,
 } from 'lucide-react';
-import homeVideo from '../../Video/home-hero-720p.mp4';
+import homeVideo from '../../Video/SKILLED GLOBAL HOME PAGE.mov';
 
 const accelerators = [
   {
