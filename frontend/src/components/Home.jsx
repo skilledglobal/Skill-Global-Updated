@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import {
   BarChart3,
   Cloud,
@@ -126,6 +127,18 @@ const sectionHeadingClass =
   'text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl';
 
 export default function Home() {
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleAudio = () => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
   return (
     <main className="bg-slate-50 text-slate-900">
       <section className="home-blue-background bg-gradient-to-br from-slate-950 via-indigo-950 to-green-950 py-16 text-white sm:py-20">
@@ -135,15 +148,23 @@ export default function Home() {
           </h2>
           <div className="overflow-hidden rounded-2xl shadow-xl">
             <video
+              ref={videoRef}
               className="aspect-video w-full"
               src={homeVideo}
               autoPlay
-              muted
+              muted={isMuted}
               loop
               playsInline
               preload="metadata"
             />
           </div>
+          <button
+            type="button"
+            onClick={toggleAudio}
+            className="mt-3 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {isMuted ? 'Unmute Audio' : 'Mute Audio'}
+          </button>
         </div>
       </section>
 
